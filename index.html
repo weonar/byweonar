@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ByWeonar</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">ByWeonar</div>
+      <nav class="nav">
+        <button data-route="home">Главная</button>
+        <button data-route="catalog">Каталог</button>
+        <button data-route="plugins">Плагины</button>
+        <button data-route="settings">Настройки</button>
+      </nav>
+    </header>
+    <main id="view" tabindex="-1"></main>
+    <footer class="status" id="status">Готово</footer>
+  </div>
+
+  <script src="app/core.js"></script>
+  <script src="app/player.js"></script>
+  <script src="app/router.js"></script>
+  <script src="app/pages_home.js"></script>
+  <script src="app/pages_catalog.js"></script>
+  <script src="app/pages_plugins.js"></script>
+  <script src="app/pages_settings.js"></script>
+  <script src="app/main.js"></script>
+</body>
+</html>

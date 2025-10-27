@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>ByWeonar Player</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>body{background:#000} .wrap{padding:8px} video{width:100%;height:60vh;background:#000}</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="row">
+      <input id="src" class="url" style="flex:1;min-width:280px" placeholder="HLS/MP4 URL">
+      <button id="play">Play</button>
+    </div>
+    <video id="video" controls preload="metadata"></video>
+    <div class="small" id="stat">Готово</div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.7/dist/hls.min.js"></script>
+  <script>
+    (function(){
+      var $=function(id){return document.getElementById(id)};
+      function get(name){try{var u=new URL(location.href);return u.searchParams.get(name);}catch(e){return null;}}
+      var video=$('video'), src=$('src'), play=$('play'), stat=$('stat'), hls=null;
+      function destroy(){ if(hls){try{hls.destroy();}catch(e){} hls=null;} try{video.pause();}catch(e){} }
+      function setStat(t){ stat.textContent=t; }
+      function playNow(url){
+        destroy();
+        if(!url){ setStat('Нет URL'); return; }
+        if(window.Hls && Hls.isSupported()){
+          hls=new Hls({maxBufferLength:180,maxMaxBufferLength:480,enableWorker:true});
+          hls.attachMedia(video);
+          hls.on(Hls.Events.MEDIA_ATTACHED,function(){ setStat('Загрузка…'); hls.loadSource(url); });
+          hls.on(Hls.Events.MANIFEST_PARSED,function(){ setStat('Манифест загружен'); video.play().catch(function(){}); });
+          hls.on(Hls.Events.ERROR,function(_,d){ setStat('Ошибка: '+d.type+'/'+d.details); });
+        } else { video.src=url; video.play().catch(function(){}); setStat('Native'); }
+      }
+      play.addEventListener('click', function(){ playNow(src.value.trim()); });
+      var qs=get('src'); if(qs){ src.value=qs; setTimeout(function(){ playNow(qs); },50); }
+      document.title=(get('title')||'Player')+' · ByWeonar';
+    })();
+  </script>
+</body>
+</html>

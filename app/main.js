@@ -1,0 +1,1 @@
+(function(){ Router.bindNav(); Router.render('home'); BW.setStatus('Готово'); })();

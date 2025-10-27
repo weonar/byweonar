@@ -1,0 +1,14 @@
+[
+  {
+    "id": "weonar-player",
+    "name": "Weonar Player",
+    "desc": "Перенаправляет видео во внешний 4K-плеер (GitHub/Weonar).",
+    "url": "https://weonar.github.io/weonar-plugin.github.io/weonar-player.js?v=2"
+  },
+  {
+    "id": "sample-logger",
+    "name": "Sample Logger",
+    "desc": "Пример: логирует событие запуска плеера.",
+    "url": "https://weonar.github.io/weonar-plugin.github.io/sample-logger.js"
+  }
+]
